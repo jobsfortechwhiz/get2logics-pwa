@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <meta name="description" content="Personal development articles from Get2Logics.">
+  <title>Get2Logics — Personal Development</title>
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Get2Logics home">
+      <img src="icons/icon-192.svg" alt="" width="42" height="42">
+      <span><strong>Get2Logics</strong><small>Personal development</small></span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#home" data-home-link>Home</a>
+      <a href="https://get2logics.blogspot.com/p/about.html" target="_blank" rel="noopener">About</a>
+      <button id="installButton" class="button button-small" type="button" hidden>Install app</button>
+    </nav>
+  </header>
+
+  <main id="app" class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">GROW · LEARN · LIVE BETTER</p>
+      <h1>Small ideas.<br><span>Meaningful growth.</span></h1>
+      <p>Thoughts and practical guidance for a more confident, aware and balanced life.</p>
+    </section>
+
+    <section class="content-section" aria-label="Blog articles">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE LATEST</p><h2>Explore articles</h2></div>
+        <span id="resultCount" class="result-count" aria-live="polite"></span>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"><span class="sr-only">Search articles</span>
+          <input id="searchInput" type="search" placeholder="Search articles…" autocomplete="off">
+        </label>
+        <label class="select-wrap"><span class="sr-only">Filter by category</span>
+          <select id="categorySelect"><option value="">All categories</option></select>
+        </label>
+      </div>
+      <div id="statusMessage" class="status-message" role="status">Loading articles…</div>
+      <div id="postGrid" class="post-grid"></div>
+      <nav id="pagination" class="pagination" aria-label="Article pages"></nav>
+    </section>
+
+    <article id="postView" class="post-view" hidden>
+      <button id="backButton" class="back-link" type="button">← All articles</button>
+      <div id="postContent"></div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Get2Logics</strong><p>Ideas for personal growth and everyday life.</p></div>
+    <div class="footer-links">
+      <a href="https://get2logics.blogspot.com/p/about.html" target="_blank" rel="noopener">About</a>
+      <a href="https://get2logics.blogspot.com/p/contact.html" target="_blank" rel="noopener">Contact</a>
+      <a href="https://get2logics.blogspot.com/p/privacy-policy.html" target="_blank" rel="noopener">Privacy</a>
+    </div>
+    <small>© <span id="year"></span> Get2Logics</small>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
