@@ -16,8 +16,20 @@ jobs:
         env:
           GITLAB_USERNAME: ${{ secrets.GITLAB_USERNAME }}
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+
         run: |
           set -e
+
+          # Check that both secrets are available
+          test -n "$GITLAB_USERNAME" || {
+            echo "GITLAB_USERNAME is missing"
+            exit 1
+          }
+
+          test -n "$GITLAB_TOKEN" || {
+            echo "GITLAB_TOKEN is missing"
+            exit 1
+          }
 
           git clone --mirror \
             "https://github.com/${GITHUB_REPOSITORY}.git" \
@@ -28,18 +40,17 @@ jobs:
           git remote add gitlab \
             "https://gitlab.com/PRIYANKA-Nigam/get2logics-pwa.git"
 
-          git config user.name "GitHub Sync"
-          git config user.email "github-sync@example.com"
+          # Authenticate using the GitLab PAT
+          AUTH_HEADER=$(printf '%s:%s' \
+            "$GITLAB_USERNAME" "$GITLAB_TOKEN" | base64 -w 0)
 
-          git config credential.helper \
-            "store --file=/tmp/gitlab-credentials"
+          # Test GitLab access before pushing
+          git -c http.extraheader="Authorization: Basic $AUTH_HEADER" \
+            ls-remote gitlab
 
-          printf 'https://%s:%s@gitlab.com\n' \
-            "$GITLAB_USERNAME" "$GITLAB_TOKEN" \
-            > /tmp/gitlab-credentials
+          # Push the main branch
+          git -c http.extraheader="Authorization: Basic $AUTH_HEADER" \
+            push --force gitlab \
+            refs/heads/main:refs/heads/main
 
-          chmod 600 /tmp/gitlab-credentials
-
-          git push --mirror gitlab
-
-          rm -f /tmp/gitlab-credentials
+          unset AUTH_HEADER
