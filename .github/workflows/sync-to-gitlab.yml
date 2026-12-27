@@ -1,0 +1,45 @@
+
+name: Sync GitHub to GitLab
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mirror repository to GitLab
+        env:
+          GITLAB_USERNAME: ${{ secrets.GITLAB_USERNAME }}
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          set -e
+
+          git clone --mirror \
+            "https://github.com/${GITHUB_REPOSITORY}.git" \
+            mirror.git
+
+          cd mirror.git
+
+          git remote add gitlab \
+            "https://gitlab.com/PRIYANKA-Nigam/get2logics-pwa.git"
+
+          git config user.name "GitHub Sync"
+          git config user.email "github-sync@example.com"
+
+          git config credential.helper \
+            "store --file=/tmp/gitlab-credentials"
+
+          printf 'https://%s:%s@gitlab.com\n' \
+            "$GITLAB_USERNAME" "$GITLAB_TOKEN" \
+            > /tmp/gitlab-credentials
+
+          chmod 600 /tmp/gitlab-credentials
+
+          git push --mirror gitlab
+
+          rm -f /tmp/gitlab-credentials
